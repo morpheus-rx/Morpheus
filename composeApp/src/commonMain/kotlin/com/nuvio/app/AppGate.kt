@@ -52,6 +52,7 @@ import com.nuvio.app.features.profiles.profileAvatarImageUrl
 import com.nuvio.app.navigation.AppRoute
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import nuvio.composeapp.generated.resources.Res
 
 private enum class AppGateScreen {
     Loading,
@@ -169,8 +170,13 @@ internal fun AppGate(
     var gateScreen by rememberSaveable { mutableStateOf(AppGateScreen.Loading.name) }
     var introHoldElapsed by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(AppIntroMinDurationMs)
-        introHoldElapsed = true
+        if (introHoldElapsed) return@LaunchedEffect
+        val introStarted = MorpheusIntroSettings.enabled.value &&
+            playMorpheusIntroVideo(Res.getUri("files/morpheus_intro.mp4")) { introHoldElapsed = true }
+        if (!introStarted) {
+            kotlinx.coroutines.delay(AppIntroMinDurationMs)
+            introHoldElapsed = true
+        }
     }
     var editingProfile by remember { mutableStateOf<NuvioProfile?>(null) }
     var profileEditReturnScreen by rememberSaveable { mutableStateOf(AppGateScreen.ProfileSelection.name) }

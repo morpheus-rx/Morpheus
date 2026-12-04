@@ -739,6 +739,8 @@
     <string name="settings_account_status">Status</string>
     <string name="settings_account_status_anonymous">Anonymous</string>
     <string name="settings_account_status_signed_in">Signed in</string>
+    <string name="settings_appearance_morpheus_intro">Launch intro</string>
+    <string name="settings_appearance_morpheus_intro_description">Play the Morpheus intro with sound when the app opens. Tap the screen to skip.</string>
     <string name="settings_appearance_amoled_black">AMOLED Black</string>
     <string name="settings_appearance_amoled_description">Use pure black backgrounds for OLED screens.</string>
     <string name="settings_appearance_dynamic_artwork_background">Dynamic background color</string>

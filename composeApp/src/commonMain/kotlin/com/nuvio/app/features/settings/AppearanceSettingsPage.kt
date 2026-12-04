@@ -31,6 +31,9 @@ import com.nuvio.app.core.ui.NuvioStatusModal
 import com.nuvio.app.core.ui.dismissNuvioBottomSheet
 import com.nuvio.app.core.ui.labelRes
 import com.nuvio.app.isIos
+import com.nuvio.app.MorpheusIntroSettings
+import nuvio.composeapp.generated.resources.settings_appearance_morpheus_intro
+import nuvio.composeapp.generated.resources.settings_appearance_morpheus_intro_description
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.ui.glass.isLiquidGlassAvailable
 import nuvio.composeapp.generated.resources.settings_appearance_liquid_glass_effects
@@ -102,6 +105,17 @@ internal fun LazyListScope.appearanceSettingsContent(
                         checked = liquidGlassEffectsEnabled,
                         isTablet = isTablet,
                         onCheckedChange = ThemeSettingsRepository::setLiquidGlassEffectsEnabled,
+                    )
+                }
+                if (isIos) {
+                    val morpheusIntroEnabled by MorpheusIntroSettings.enabled.collectAsStateWithLifecycle()
+                    SettingsGroupDivider(isTablet = isTablet)
+                    SettingsSwitchRow(
+                        title = stringResource(Res.string.settings_appearance_morpheus_intro),
+                        description = stringResource(Res.string.settings_appearance_morpheus_intro_description),
+                        checked = morpheusIntroEnabled,
+                        isTablet = isTablet,
+                        onCheckedChange = MorpheusIntroSettings::setEnabled,
                     )
                 }
                 SettingsGroupDivider(isTablet = isTablet)
